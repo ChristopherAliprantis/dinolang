@@ -44,12 +44,12 @@ namespace dinolang.interpreter
                                 {
                                     if (times < 0)
                                     {
-                                        Console.WriteLine($"Invalid Loop declaration, Line {line} Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help");
+                                        Console.WriteLine($"Invalid Loop declaration, the count is negative, Line {line} Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help");
                                         Environment.Exit(1);
                                     }
                                     if ((decimal)times > UInt64.MaxValue)
                                     {
-                                        Console.WriteLine($"Invalid Loop declaration, Line {line} Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help");
+                                        Console.WriteLine($"Invalid Loop declaration, the count exceeds the maximum value a count can have, Line {line} Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help");
                                         Environment.Exit(1);
                                     }
                                 }
