@@ -9,3 +9,30 @@
     #endloop;
     return(input);
 #endfunc;
+
+#func GetItemName(path)d;
+    #if (ContainsStr(path, : :));
+        Derr(:Path cannot contain spaces:, :Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help:);
+    #endif;
+    pl = Slen(path);
+    zipl = -(pl, 1);
+    lastchar = charat(path, zipl);
+    #if (==(lastchar, :\:));
+        path = SubString(path, 0, zipl);
+    #endif;
+    pl = Slen(path);
+    zipl = -(pl, 1);
+    zilsp = 0;
+    i = 0;
+    #loop(pl);
+        c = charat(path, i);
+        #if (==(c, :\:));
+            zilsp = i;
+        #endif;
+        i = +(i, 1);
+    #endloop;
+    lsp = +(zilsp, 1);
+    itemname = SubString(path, lsp, pl);
+    return(itemname);
+
+#endfunc;
