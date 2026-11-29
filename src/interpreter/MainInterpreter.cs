@@ -185,6 +185,7 @@ namespace dinolang.interpreter
                                 {
                                     if (times < 0)
                                     {
+                                        
                                         Console.WriteLine($"Invalid Loop declaration, the count is negative, Line {line} Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help");
                                         Environment.Exit(1);
                                     }
