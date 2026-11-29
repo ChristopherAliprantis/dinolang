@@ -25,6 +25,7 @@
     zilsp = 0;
     i = 0;
     #loop(pl);
+
         c = charat(path, i);
         #if (==(c, :\:));
             zilsp = i;
