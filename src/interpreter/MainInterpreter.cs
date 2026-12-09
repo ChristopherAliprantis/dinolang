@@ -754,13 +754,18 @@ namespace dinolang.interpreter
                         Console.WriteLine($"Expected 3 parameters, Line {line} Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help");
                         Environment.Exit(1);
                     }
-                    sbyte[] color = new sbyte[3];
+                    int[] color = new int[3];
 
                     for (int I = 0; I < argSS.Length; I++)
                     {
                         try
                         {
-                            color[I] = Convert.ToSByte(GetValue(argSS[I], line));
+                            color[I] = Convert.ToInt32(GetValue(argSS[I], line));
+                            if (!(color[I] > 255 && color[I] > -2))
+                            {
+                                Console.WriteLine($"Expected positive num that is an integer and within the limits of 0-255 or just -1, Line {line} Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help");
+                                Environment.Exit(1);
+                            }
                         }
                         catch
                         {
@@ -774,7 +779,7 @@ namespace dinolang.interpreter
                         Console.WriteLine($"Expected positive num that is an integer and within the limits of 0-255 or just -1, Line {line} Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help");
                         Environment.Exit(1);
                     }
-                    else Globals.TEXTbackgroundcolor = (byte[])(Array)color;
+                    else Globals.TEXTbackgroundcolor = (int[])(Array)color;
                 }
                 else if (line.StartsWith("SetDKey(") && line.EndsWith(");"))
                 {
