@@ -35,7 +35,7 @@ OutputDir=\bin\release\net11.0\winx64\publish\
 ; Remove the following line to run in administrative install mode (install for all users).
 PrivilegesRequired=lowest
 OutputBaseFilename=Dino-winx64-v{#MyAppVersion}-setup
-SetupIconFile=\Assets\DinoLogo.ico
+SetupIconFile=Assets\DinoLogo.ico
 SolidCompression=yes
 WizardStyle=classic windows11
 
