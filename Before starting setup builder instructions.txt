@@ -4,7 +4,7 @@ output directory is \bin\release\net10.0\winx64\publish\
 
 first run publish.ps1
 
-make sure a folder in \bin\release\net10.0\winx64\publish\ called Dino-winx64-v(whatever version this is) appears
+unnecessary: make sure a folder in \bin\release\net10.0\winx64\publish\ called Dino-winx64-v(whatever version this is) appears
 
 then you can run Inno Setup(make sure you have latest version above 7.0)
 
