@@ -20,6 +20,11 @@
     <Description>Dino programming language</Description>
     <RepositoryUrl>https://github.com/ChristopherAliprantis/dinolang</RepositoryUrl>
   </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="session-state\**" />
+    <EmbeddedResource Remove="session-state\**" />
+    <None Remove="session-state\**" />
+  </ItemGroup>
 
   <ItemGroup>
     <None Remove="Assets\DinoLogo.ico" />
