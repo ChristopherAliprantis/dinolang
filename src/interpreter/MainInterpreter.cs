@@ -1118,7 +1118,7 @@ namespace dinolang.interpreter
                     Console.WriteLine($"Expected a string, Line {line} Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help");
                     Environment.Exit(1);
                 } 
-                var result = GetValue(arg, line);
+                var result = GetValue(ARGS[0], line);
                 if (result is string)
                 {
                     return ((string)result).Split(by).ToList<dynamic>();
@@ -1539,7 +1539,7 @@ namespace dinolang.interpreter
             }
             if (val.StartsWith("AtLIndex(") && val.EndsWith(")"))
             {
-                string[] VALS = val.Substring(10, val.Length - 11).Split(',');
+                string[] VALS = val.Substring(9, val.Length - 10).Split(',');
                 if (VALS.Length != 2)
                 {
                     Console.WriteLine($"Need 2 parameters to get list item, Line {line} Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help");

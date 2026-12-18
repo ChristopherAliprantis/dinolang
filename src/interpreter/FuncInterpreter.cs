@@ -23,7 +23,8 @@ namespace dinolang.interpreter
             var Nvsk = new List<string>();
             for (int i = 0; i < p.Count; i++)
             {
-                string val = vals[i];
+                dynamic value = vals[i];
+                if (value is string expression) value = GetValue(expression, startline);
                 if (Globals.Vars.ContainsKey(p[i]))
                 {
                     if (Globals.Vars[p[i]].RO == true || p[i] == "TextBGColor" || p[i] == "DLine" || p[i] == "NL" || p[i] == "BLANK" || p[i] == "COMMA" || p[i] == "COLON" || p[i] == "SC")
@@ -35,7 +36,7 @@ namespace dinolang.interpreter
                     Nvsk.Add(p[i]);
                     dinolang.interpreter.Globals.Vars[p[i]] = new Variable
                     {
-                        value = GetValue(val, startline)
+                        value = value
                     };
                     if (dinolang.interpreter.Globals.Vars[p[i]].value is string) dinolang.interpreter.Globals.Vars[p[i]].type = "string";
                     else if (dinolang.interpreter.Globals.Vars[p[i]].value is decimal) dinolang.interpreter.Globals.Vars[p[i]].type = "num";
@@ -54,7 +55,7 @@ namespace dinolang.interpreter
                 {
                     dinolang.interpreter.Globals.Vars[p[i]] = new Variable
                     {
-                        value = GetValue(val, startline)
+                        value = value
                     };
                     if (dinolang.interpreter.Globals.Vars[p[i]].value is string) dinolang.interpreter.Globals.Vars[p[i]].type = "string";
                     else if (dinolang.interpreter.Globals.Vars[p[i]].value is decimal) dinolang.interpreter.Globals.Vars[p[i]].type = "num";
