@@ -32,3 +32,27 @@
     return(itemname);
 
 #endfunc;
+
+#struct File;
+
+    Path;
+    Name;
+    Optional;
+
+#endstruct;
+
+#struct OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO;
+    Content;
+    Type;
+    Size;
+#endstruct;
+
+#func MakeFileStruct(path)d;
+
+    s = NewStruct(:File:);
+    s.Optional = NewStruct(:OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO:);
+    s.Path = path;
+    s.Name = GetItemName(path);
+    return(s);
+    
+#endfunc;
