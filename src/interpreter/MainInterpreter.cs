@@ -1197,6 +1197,28 @@ namespace dinolang.interpreter
                 string appdata = Directory.GetParent(localappdata).FullName;
                 return appdata;
             }
+            if (val.StartsWith("GetFileSize(") && val.EndsWith(")"))
+            {
+                string arg = val.Substring(12, val.Length - 13);
+                var path = GetValue(arg, line);
+                if (path is not string)
+                {
+                    Console.WriteLine($"Expected a string, Line {line} Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help");
+                    Environment.Exit(1);
+                }
+                if (File.Exists(path))
+                {
+                    FileInfo fileInfo = new FileInfo(path);
+
+
+                    return ((decimal)fileInfo.Length);
+                }
+                else
+                {
+                    Console.WriteLine($"File not found, Line {line} Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help");
+                    Environment.Exit(1);
+                }
+            }
             if (val.StartsWith("GetContent(") && val.EndsWith(")"))
             {
                 string arg = val.Substring(11, val.Length - 12);
