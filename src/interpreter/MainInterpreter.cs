@@ -1197,7 +1197,7 @@ namespace dinolang.interpreter
                 string appdata = Directory.GetParent(localappdata).FullName;
                 return appdata;
             }
-            if (val.StartsWith("GetFileSize(") && val.EndsWith(")"))
+            if (val.StartsWith("GetItemSize(") && val.EndsWith(")"))
             {
                 string arg = val.Substring(12, val.Length - 13);
                 var path = GetValue(arg, line);
@@ -1213,9 +1213,19 @@ namespace dinolang.interpreter
 
                     return ((decimal)fileInfo.Length);
                 }
+                else if (Directory.Exists(path))
+                {
+                    DirectoryInfo directoryInfo = new DirectoryInfo(path);
+                    long totalSize = 0;
+                    foreach (FileInfo file in directoryInfo.GetFiles("*", SearchOption.AllDirectories))
+                    {
+                        totalSize += file.Length;
+                    }
+                    return ((decimal)totalSize);
+                }
                 else
                 {
-                    Console.WriteLine($"File not found, Line {line} Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help");
+                    Console.WriteLine($"Item not found, Line {line} Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help");
                     Environment.Exit(1);
                 }
             }
