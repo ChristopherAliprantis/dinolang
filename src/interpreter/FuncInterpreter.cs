@@ -13,10 +13,20 @@ namespace dinolang.interpreter
             var lines = new List<string>(func.code);
             var p = func.parameters;
             List<Variable> FVs = new();
-            if (vals.Count != p.Count)
+            if ((vals.Count != p.Count) && func.InfiniteP == false)
             {
                 Console.WriteLine($"Function {name} expects {p.Count} argument(s) but got {vals.Count} argument(s) Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help");
                 Environment.Exit(1);
+            }
+            else if (func.InfiniteP == true)
+            {
+                var v = new List<dynamic>();
+                v[0] = new List<dynamic>();
+                foreach (var val in vals)
+                {
+                    v[0].Add(val);
+                }
+                vals = new List<dynamic>(v);
             }
             if (func.addcalllineasdebugline) Globals.dline = startline;
             var Nvs = new Dictionary<string, Variable>();
