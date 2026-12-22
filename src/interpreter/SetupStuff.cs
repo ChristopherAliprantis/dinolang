@@ -33,4 +33,6 @@ public class Function
     public List<string>? code = new();
     public bool addcalllineasdebugline { get; set; }
     public bool t { get; set; }
+
+    public bool InfiniteP { get; set; }
 }

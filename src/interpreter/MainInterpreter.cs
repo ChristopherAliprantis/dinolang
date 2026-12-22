@@ -40,6 +40,7 @@ namespace dinolang.interpreter
             bool c = false;
             bool d = false;
             bool t = false;
+            bool I = false;
             bool ms = false;
             StructBlueprint? sb = null;
 
@@ -95,15 +96,12 @@ namespace dinolang.interpreter
                         "dtai", "dtia", "dati", "dait", "dita", "diat",
                         "atdi", "atid", "adti", "adit", "aitd", "aidt",
                         "itda", "itad", "idta", "idat", "iatd", "iadt",
-
                         "tda", "tdi", "tad", "tai", "tid", "tia",
                         "dta", "dti", "dat", "dai", "dit", "dia",
                         "atd", "ati", "adt", "adi", "ait", "aid",
                         "itd", "ita", "idt", "ida", "iat", "iad",
-
                         "td", "ta", "ti", "dt", "da", "di",
                         "at", "ad", "ai", "it", "id", "ia",
-
                         "t", "d", "a", "i"
                     };
 
@@ -117,12 +115,14 @@ namespace dinolang.interpreter
                             t = suffix.Contains("t");
                             c = suffix.Contains("a");
                             d = suffix.Contains("d");
+                            I = suffix.Contains("i");
                         }
                         else if (Ps.EndsWith(')'))
                         {
                             c = false;
                             d = false;
                             t = false;
+                            I = false;
                         }
                         else
                         {
@@ -148,7 +148,8 @@ namespace dinolang.interpreter
                         code = new List<string>(mfl),
                         command = c,
                         addcalllineasdebugline = d,
-                        t = t
+                        t = t,
+                        InfiniteP = I
                     };
                     //Console.WriteLine($"Function {name} created");
                     if (dinolang.interpreter.Globals.Funcs[name].t)
@@ -165,6 +166,19 @@ namespace dinolang.interpreter
                         }
 
                         Globals.TSsBinds.Add((name, Globals.lateststruct));
+                    }
+                    if (dinolang.interpreter.Globals.Funcs[name].InfiniteP)
+                    {
+                        if (dinolang.interpreter.Globals.Funcs[name].parameters.Count != 1)
+                        {
+                            Console.WriteLine($"Function with \"i\" flag can only have 1 parameter(in declaration), Line {line} Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help");
+                            Environment.Exit(1);
+                        }
+                        if (dinolang.interpreter.Globals.Funcs[name].t)
+                        {
+                            Console.WriteLine($"Function with \"i\" flag cannot have \"t\" flag at the same time, Line {line} Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help");
+                            Environment.Exit(1);
+                        }
                     }
                     mf = false;
                     mfl.Clear();
