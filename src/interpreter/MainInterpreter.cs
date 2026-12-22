@@ -40,7 +40,7 @@ namespace dinolang.interpreter
             bool c = false;
             bool d = false;
             bool t = false;
-            bool I = false;
+            bool Ii = false;
             bool ms = false;
             StructBlueprint? sb = null;
 
@@ -115,14 +115,14 @@ namespace dinolang.interpreter
                             t = suffix.Contains("t");
                             c = suffix.Contains("a");
                             d = suffix.Contains("d");
-                            I = suffix.Contains("i");
+                            Ii = suffix.Contains("i");
                         }
                         else if (Ps.EndsWith(')'))
                         {
                             c = false;
                             d = false;
                             t = false;
-                            I = false;
+                            Ii = false;
                         }
                         else
                         {
@@ -149,7 +149,7 @@ namespace dinolang.interpreter
                         command = c,
                         addcalllineasdebugline = d,
                         t = t,
-                        InfiniteP = I
+                        InfiniteP = Ii
                     };
                     //Console.WriteLine($"Function {name} created");
                     if (dinolang.interpreter.Globals.Funcs[name].t)
