@@ -89,3 +89,11 @@
     #endloop;
     return(list);
 #endfunc;
+
+#func CopyStr(s, times);
+    c = ::;
+    #loop(times);
+        c = +(c, s);
+    #endloop;
+    return(c);
+#endfunc;
