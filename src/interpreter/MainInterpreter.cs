@@ -91,10 +91,22 @@ namespace dinolang.interpreter
                     string Ps = AfterChar(line, "#func" + name);
                     Ps = BeforeChar(Ps, ';');
                     string[] validEndings = {
-                        "tda", "tad", "dta", "dat", "atd", "adt",
-                        "td", "ta", "dt", "da", "at", "ad",
-                        "t", "d", "a"
+                        "tdai", "tdia", "tadi", "taid", "tida", "tiad",
+                        "dtai", "dtia", "dati", "dait", "dita", "diat",
+                        "atdi", "atid", "adti", "adit", "aitd", "aidt",
+                        "itda", "itad", "idta", "idat", "iatd", "iadt",
+
+                        "tda", "tdi", "tad", "tai", "tid", "tia",
+                        "dta", "dti", "dat", "dai", "dit", "dia",
+                        "atd", "ati", "adt", "adi", "ait", "aid",
+                        "itd", "ita", "idt", "ida", "iat", "iad",
+
+                        "td", "ta", "ti", "dt", "da", "di",
+                        "at", "ad", "ai", "it", "id", "ia",
+
+                        "t", "d", "a", "i"
                     };
+
                     if (Ps.StartsWith('('))
                     {
                         string? suffix = validEndings.FirstOrDefault(e =>
