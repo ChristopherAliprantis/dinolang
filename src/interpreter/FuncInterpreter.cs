@@ -21,6 +21,13 @@ namespace dinolang.interpreter
             else if (func.InfiniteP == true)
             {
                 var v = new List<dynamic>(vals);
+                for (int i = 0; i < v.Count; i++)
+                {
+                    if (v[i] is string expression)
+                    {
+                        v[i] = GetValue(expression, startline);
+                    }
+                }
                 vals = new List<dynamic> { v };
             }
             if (func.addcalllineasdebugline) Globals.dline = startline;

@@ -4,6 +4,7 @@
     #loop(Llen(p));
         new = AtLIndex(p, i);
         added = +(added, new);
+        i = +(i, 1);
     #endloop;
     return(added);
 #endfunc;
@@ -12,3 +13,6 @@
 
 a = Addbutwithadifferentname(5532534, 523, 6, 8898, 343523532543);
 print(a);
+
+aa = IntPower(2, -8);
+print(aa);
