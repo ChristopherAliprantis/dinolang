@@ -4,14 +4,12 @@
 #endfunc;
 
 #func CheckType(type, var)d;
-    t = GetType(var);
-    types = { :num:, :string:, :bool:, :null:, :list:};
-    #if (Lcontains(types, type));
-        
-        message = +(:Type :, type, : does not exist:);
-        Derr(message, :Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help:);
+    tt = GetType(type);
+    #if (!=(tt, :type:));
+        Derr(:Expected type:, :Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help:);
     #endif;
-    #if (==(type, t));
+    vartype = GetType(var);
+    #if (==(type, vartype));
         return(true);
     #endif;
     return(false);
