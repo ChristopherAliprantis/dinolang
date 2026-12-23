@@ -1,3 +1,5 @@
+DV = (R!):2.1:;
+
 #func StartsWith(s, thing);
     status = false;
     string = ::;
