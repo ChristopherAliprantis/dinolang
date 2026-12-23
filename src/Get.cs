@@ -31,7 +31,7 @@ public partial class GetCode
         string OfilePath = Path.Combine(baseDir, "interpreter", "Output.dno");
         string BfilePath = Path.Combine(baseDir, "interpreter", "Bool.dno");
         string CfilePath = Path.Combine(baseDir, "interpreter", "Collections.dno");
-
+        string version = "2.1";
         string code = System.IO.File.ReadAllText(SfilePath, Encoding.UTF8).Replace("\r", "").Replace("\n", "")
                     + System.IO.File.ReadAllText(MfilePath, Encoding.UTF8).Replace("\r", "").Replace("\n", "")
                     + System.IO.File.ReadAllText(BfilePath, Encoding.UTF8).Replace("\r", "").Replace("\n", "")
@@ -41,7 +41,7 @@ public partial class GetCode
                     + System.IO.File.ReadAllText(CfilePath, Encoding.UTF8).Replace("\r", "").Replace("\n", "");
         if (args.Length == 0)
         {
-            Console.WriteLine("Dino Interactive Environment"+ Environment.NewLine);
+            Console.WriteLine($"Dino {version} Interactive Environment{Environment.NewLine}");
             while (true)
             {
                 Console.Write(">> ");
