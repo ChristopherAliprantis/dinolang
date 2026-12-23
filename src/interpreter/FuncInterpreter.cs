@@ -20,13 +20,8 @@ namespace dinolang.interpreter
             }
             else if (func.InfiniteP == true)
             {
-                var v = new List<dynamic>();
-                v[0] = new List<dynamic>();
-                foreach (var val in vals)
-                {
-                    v[0].Add(val);
-                }
-                vals = new List<dynamic>(v);
+                var v = new List<dynamic>(vals);
+                vals = new List<dynamic> { v };
             }
             if (func.addcalllineasdebugline) Globals.dline = startline;
             var Nvs = new Dictionary<string, Variable>();
