@@ -3,7 +3,7 @@
 ; Non-commercial use only
 
 #define MyAppName "Dino"
-#define MyAppVersion "2.0"
+#define MyAppVersion "2.1"
 #define MyAppPublisher "Christopher Aliprantis"
 #define MyAppExeName "Dino.exe"
 #define MyAppAssocName MyAppName + " Source Code"

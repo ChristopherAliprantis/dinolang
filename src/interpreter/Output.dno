@@ -7,6 +7,7 @@
     t = GetType(var);
     types = { :num:, :string:, :bool:, :null:, :list:};
     #if (Lcontains(types, type));
+        
         message = +(:Type :, type, : does not exist:);
         Derr(message, :Try going on https://github.com/ChristopherAliprantis/dinolang/wiki/ for help:);
     #endif;

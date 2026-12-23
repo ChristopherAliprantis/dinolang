@@ -1,0 +1,14 @@
+#func Addbutwithadifferentname(p)i;
+    added = 0;
+    i = 0;
+    #loop(Llen(p));
+        new = AtLIndex(p, i);
+        added = +(added, new);
+    #endloop;
+    return(added);
+#endfunc;
+
+
+
+a = Addbutwithadifferentname(5532534, 523, 6, 8898, 343523532543);
+print(a);
